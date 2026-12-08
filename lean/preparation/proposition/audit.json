@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The vertex set always has cardinality 21, even with isolates or disconnected components. An isolated vertex has an empty spectrum, represented by first = stop. The positive-span restriction and coverage at color 1 ensure at least one edge. The palette prohibits color 0 on all actual edges.",
+      "clause": "graph-model",
+      "conclusion": "The asserted equality M(21) = W*(21) = 35 holds precisely if span 35 is attained and bounds every attainable span.",
+      "definitions": "Every 21-element vertex set can be labeled by Fin 21. Sorting the endpoints gives one increasing representative per unordered pair of distinct vertices. The finset prevents parallel edges.",
+      "dependencies": "The ceiling evaluation is specialized from Lemma 3.6 at q = 5, where the strict 24 < 21 threshold fails. The frozen target imports Mathlib, uses finite sets, natural numbers and IsGreatest, and defines the coloring model locally.",
+      "hypotheses": "A graph $G$ has exactly $|V(G)|=21$ vertices, is undirected and simple (no loops or parallel edges), and has at least one edge. Isolated vertices and disconnected graphs are allowed.",
+      "nonvacuity": "A single edge of color 1 and 19 isolated vertices give an attainable positive span. Lin's Theorem 1.2 supplies the stronger lower bound 34.",
+      "quantifiers": "Vertices are labeled by Fin 21, colors and spans are natural numbers, and edge representatives belong to a finite set of ordered vertex pairs.",
+      "scope_and_credit": "The question concerns all finite simple graphs on exactly 21 vertices. The n = 15, 19 and 23 instances, the general odd-order classification and the non-divisible clique-restricted M_r(n) question have distinct domains. Lin is the author of the question and the bounds. TrureTuring separately establishes the exact maximum 34 by IntervalOrder21.exactOptimum21 at 6a75e45ffa17e072af804ba14016546336421869.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vertex set always has cardinality 21, even with isolates or disconnected components. An isolated vertex has an empty spectrum, represented by first = stop. The positive-span restriction and coverage at color 1 ensure at least one edge. The palette prohibits color 0 on all actual edges.",
+      "clause": "positive-proper-palette",
+      "conclusion": "The asserted equality M(21) = W*(21) = 35 holds precisely if span 35 is attained and bounds every attainable span.",
+      "definitions": "The color map on all pairs is read only on edges. Palette bounds its values, covers quantifies over the full palette globally, and proper is the shared-vertex condition.",
+      "dependencies": "The ceiling evaluation is specialized from Lemma 3.6 at q = 5, where the strict 24 < 21 threshold fails. The frozen target imports Mathlib, uses finite sets, natural numbers and IsGreatest, and defines the coloring model locally.",
+      "hypotheses": "An interval $w$-coloring has positive integer span $w\\ge 1$. Its edge-coloring map is $c:E(G)\\to\\{1,\\ldots,w\\}$, is surjective on this entire palette, and assigns different colors to distinct edges sharing a vertex.",
+      "nonvacuity": "A single edge of color 1 and 19 isolated vertices give an attainable positive span. Lin's Theorem 1.2 supplies the stronger lower bound 34.",
+      "quantifiers": "Vertices are labeled by Fin 21, colors and spans are natural numbers, and edge representatives belong to a finite set of ordered vertex pairs.",
+      "scope_and_credit": "The question concerns all finite simple graphs on exactly 21 vertices. The n = 15, 19 and 23 instances, the general odd-order classification and the non-divisible clique-restricted M_r(n) question have distinct domains. Lin is the author of the question and the bounds. TrureTuring separately establishes the exact maximum 34 by IntervalOrder21.exactOptimum21 at 6a75e45ffa17e072af804ba14016546336421869.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vertex set always has cardinality 21, even with isolates or disconnected components. An isolated vertex has an empty spectrum, represented by first = stop. The positive-span restriction and coverage at color 1 ensure at least one edge. The palette prohibits color 0 on all actual edges.",
+      "clause": "local-spectrum",
+      "conclusion": "The asserted equality M(21) = W*(21) = 35 holds precisely if span 35 is attained and bounds every attainable span.",
+      "definitions": "The biconditional specifies exactly the half-open interval [first, stop). A nonempty inclusive interval [a,b] has the same elements as [a,b+1), and the palette puts all those elements between 1 and span.",
+      "dependencies": "The ceiling evaluation is specialized from Lemma 3.6 at q = 5, where the strict 24 < 21 threshold fails. The frozen target imports Mathlib, uses finite sets, natural numbers and IsGreatest, and defines the coloring model locally.",
+      "hypotheses": "For each nonisolated vertex $v$, its incident color set is exactly $\\{a_v,a_v+1,\\ldots,b_v\\}$ for some integers $1\\le a_v\\le b_v\\le w$. At an isolated vertex the incident color set is empty.",
+      "nonvacuity": "A single edge of color 1 and 19 isolated vertices give an attainable positive span. Lin's Theorem 1.2 supplies the stronger lower bound 34.",
+      "quantifiers": "Vertices are labeled by Fin 21, colors and spans are natural numbers, and edge representatives belong to a finite set of ordered vertex pairs.",
+      "scope_and_credit": "The question concerns all finite simple graphs on exactly 21 vertices. The n = 15, 19 and 23 instances, the general odd-order classification and the non-divisible clique-restricted M_r(n) question have distinct domains. Lin is the author of the question and the bounds. TrureTuring separately establishes the exact maximum 34 by IntervalOrder21.exactOptimum21 at 6a75e45ffa17e072af804ba14016546336421869.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vertex set always has cardinality 21, even with isolates or disconnected components. An isolated vertex has an empty spectrum, represented by first = stop. The positive-span restriction and coverage at color 1 ensure at least one edge. The palette prohibits color 0 on all actual edges.",
+      "clause": "extremal-equality",
+      "conclusion": "The asserted equality M(21) = W*(21) = 35 holds precisely if span 35 is attained and bounds every attainable span.",
+      "definitions": "Membership requires a positive span and a valid coloring. Maximizing over all valid colorings is equivalent to first maximizing separately for each graph and then maximizing over graphs.",
+      "dependencies": "The ceiling evaluation is specialized from Lemma 3.6 at q = 5, where the strict 24 < 21 threshold fails. The frozen target imports Mathlib, uses finite sets, natural numbers and IsGreatest, and defines the coloring model locally.",
+      "hypotheses": "Lin asks which odd orders attain this bound. At order 21, does the equality\n\n$$M(21)=W^*(21)=35$$\n\nhold? Prove or disprove this equality.",
+      "nonvacuity": "A single edge of color 1 and 19 isolated vertices give an attainable positive span. Lin's Theorem 1.2 supplies the stronger lower bound 34.",
+      "quantifiers": "Vertices are labeled by Fin 21, colors and spans are natural numbers, and edge representatives belong to a finite set of ordered vertex pairs.",
+      "scope_and_credit": "The question concerns all finite simple graphs on exactly 21 vertices. The n = 15, 19 and 23 instances, the general odd-order classification and the non-divisible clique-restricted M_r(n) question have distinct domains. Lin is the author of the question and the bounds. TrureTuring separately establishes the exact maximum 34 by IntervalOrder21.exactOptimum21 at 6a75e45ffa17e072af804ba14016546336421869.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vertex set always has cardinality 21, even with isolates or disconnected components. An isolated vertex has an empty spectrum, represented by first = stop. The positive-span restriction and coverage at color 1 ensure at least one edge. The palette prohibits color 0 on all actual edges.",
+      "clause": "greatest-at-35",
+      "conclusion": "The asserted equality M(21) = W*(21) = 35 holds precisely if span 35 is attained and bounds every attainable span.",
+      "definitions": "IsGreatest requires attainment of 35 and compares every attained positive span to 35. The equality has the requested affirmative direction, so its negation expresses a disproof.",
+      "dependencies": "The ceiling evaluation is specialized from Lemma 3.6 at q = 5, where the strict 24 < 21 threshold fails. The frozen target imports Mathlib, uses finite sets, natural numbers and IsGreatest, and defines the coloring model locally.",
+      "hypotheses": "$M(21)$ is the greatest attainable span over all such graphs and colorings. Equivalently, the frozen proposition asserts that 35 belongs to the attainable positive spans and bounds each of them above.",
+      "nonvacuity": "A single edge of color 1 and 19 isolated vertices give an attainable positive span. Lin's Theorem 1.2 supplies the stronger lower bound 34.",
+      "quantifiers": "Vertices are labeled by Fin 21, colors and spans are natural numbers, and edge representatives belong to a finite set of ordered vertex pairs.",
+      "scope_and_credit": "The question concerns all finite simple graphs on exactly 21 vertices. The n = 15, 19 and 23 instances, the general odd-order classification and the non-divisible clique-restricted M_r(n) question have distinct domains. Lin is the author of the question and the bounds. TrureTuring separately establishes the exact maximum 34 by IntervalOrder21.exactOptimum21 at 6a75e45ffa17e072af804ba14016546336421869.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bae295d24e15b9694297fb11ad057d98bdaa7ab99492f92f470c745e6b0e16cf",
+  "repository": "lean4human/L4H-20261208-055636-C99E-LinIntervalEdgeColoringOrder21",
+  "reviewer_operation": "site-review-lsgCVf-5r4SupEauJYJODHSNS-KRZcsihzHR2ple9Ws",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Yu-Chia Lin, arXiv:2612.05310v1, §11, Concluding perspective, printed p. 31, asks which odd orders n beginning at 15 satisfy M(n) = W*(n). This target is the n = 21 instance. Section 1 defines interval colorings and M(n). Theorems 1.1 and 1.2 give 34 ≤ M(21) ≤ 35, and Lemma 3.6 gives D(21) = 5 and W*(21) = 2·21−2−5 = 35. The question concerns all finite simple graphs on exactly 21 vertices. The n = 15, 19 and 23 instances, the general odd-order classification and the non-divisible clique-restricted M_r(n) question have distinct domains. Lin is the author of the question and the bounds. TrureTuring separately establishes the exact maximum 34 by IntervalOrder21.exactOptimum21 at 6a75e45ffa17e072af804ba14016546336421869.",
+  "source_digest": "f3ceb967eb1b50d71b68961ca5172268739dae7130a7f6fd11a16721a64b342d",
+  "target_id": "proposition"
+}

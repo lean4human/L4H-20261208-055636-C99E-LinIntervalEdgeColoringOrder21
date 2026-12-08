@@ -24,6 +24,30 @@
           "value": "21 阶特例区分了奇数阶一色夹逼范围内的高木函数通用上界与实际可达的最大跨度，为原文要求的奇数阶等号分类确定一个阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "The vertex set always has cardinality 21, even with isolates or disconnected components. An isolated vertex has an empty spectrum, represented by first = stop. The positive-span restriction and coverage at color 1 ensure at least one edge. The palette prohibits color 0 on all actual edges.",
+        "correspondence": {
+          "conclusion": "The asserted equality M(21) = W*(21) = 35 holds precisely if span 35 is attained and bounds every attainable span.",
+          "correspondence": "Relabeling and sorting edges preserve every graph and incidence, the palette equivalences preserve every coloring, and the positive attainable set has the same maximum as in the source.",
+          "definitions": "Every 21-element vertex set can be labeled by Fin 21. Sorting the endpoints gives one increasing representative per unordered pair of distinct vertices. The finset prevents parallel edges. The color map on all pairs is read only on edges. Palette bounds its values, covers quantifies over the full palette globally, and proper is the shared-vertex condition. The biconditional specifies exactly the half-open interval [first, stop). A nonempty inclusive interval [a,b] has the same elements as [a,b+1), and the palette puts all those elements between 1 and span. Membership requires a positive span and a valid coloring. Maximizing over all valid colorings is equivalent to first maximizing separately for each graph and then maximizing over graphs.",
+          "hypotheses": "Finite undirected simple graphs with exactly 21 vertices and at least one edge, with a proper interval coloring using all positive palette colors.",
+          "reviewer": "site-review-lsgCVf-5r4SupEauJYJODHSNS-KRZcsihzHR2ple9Ws",
+          "scope": "The question concerns all finite simple graphs on exactly 21 vertices. The n = 15, 19 and 23 instances, the general odd-order classification and the non-divisible clique-restricted M_r(n) question have distinct domains. Lin is the author of the question and the bounds. TrureTuring separately establishes the exact maximum 34 by IntervalOrder21.exactOptimum21 at 6a75e45ffa17e072af804ba14016546336421869.",
+          "source_statement": "Yu-Chia Lin, arXiv:2612.05310v1, §11, Concluding perspective, printed p. 31, asks which odd orders n beginning at 15 satisfy M(n) = W*(n). This target is the n = 21 instance. Section 1 defines interval colorings and M(n). Theorems 1.1 and 1.2 give 34 ≤ M(21) ≤ 35, and Lemma 3.6 gives D(21) = 5 and W*(21) = 2·21−2−5 = 35."
+        },
+        "dependencies": "The ceiling evaluation is specialized from Lemma 3.6 at q = 5, where the strict 24 < 21 threshold fails. The frozen target imports Mathlib, uses finite sets, natural numbers and IsGreatest, and defines the coloring model locally.",
+        "domains": "Vertices are labeled by Fin 21, colors and spans are natural numbers, and edge representatives belong to a finite set of ordered vertex pairs.",
+        "evidence": {
+          "audit_sha256": "2eb646d5897b5aafc70397008d65690f7ecfc5a58d886dac8946972b67db1476",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bae295d24e15b9694297fb11ad057d98bdaa7ab99492f92f470c745e6b0e16cf"
+        },
+        "nonvacuity": "A single edge of color 1 and 19 isolated vertices give an attainable positive span. Lin's Theorem 1.2 supplies the stronger lower bound 34.",
+        "preparer": "site-publication-8b6a759e6e29319e1b4bdb90bfad7b0440f5092a",
+        "reviewer": "site-review-lsgCVf-5r4SupEauJYJODHSNS-KRZcsihzHR2ple9Ws",
+        "source_sha256": "f3ceb967eb1b50d71b68961ca5172268739dae7130a7f6fd11a16721a64b342d",
+        "target_digest": "99553e6967853321e198e2c43bb018255f5b4f2f07747b704eb3886ca0c8aacc"
+      },
       "source": {
         "authors": [
           "Yu-Chia Lin"
@@ -34,7 +58,7 @@
         "revision": "8b6a759e6e29319e1b4bdb90bfad7b0440f5092a",
         "sha256": "f3ceb967eb1b50d71b68961ca5172268739dae7130a7f6fd11a16721a64b342d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "99553e6967853321e198e2c43bb018255f5b4f2f07747b704eb3886ca0c8aacc"
     }
   }
