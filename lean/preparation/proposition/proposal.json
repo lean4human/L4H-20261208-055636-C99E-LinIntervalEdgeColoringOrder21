@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A graph $G$ has exactly $|V(G)|=21$ vertices, is undirected and simple (no loops or parallel edges), and has at least one edge. Isolated vertices and disconnected graphs are allowed.",
+      "id": "graph-model",
+      "lean_fragment": "  edges : Finset (Fin 21 × Fin 21)\n  color : (Fin 21 × Fin 21) → ℕ\n  ordered : ∀ e ∈ edges, e.1 < e.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An interval $w$-coloring has positive integer span $w\\ge 1$. Its edge-coloring map is $c:E(G)\\to\\{1,\\ldots,w\\}$, is surjective on this entire palette, and assigns different colors to distinct edges sharing a vertex.",
+      "id": "positive-proper-palette",
+      "lean_fragment": "  palette : ∀ e ∈ edges, 1 ≤ color e ∧ color e ≤ span\n  proper : ∀ e ∈ edges, ∀ f ∈ edges, ∀ v ∈ linOrder21Ends e,\n    v ∈ linOrder21Ends f → color e = color f → e = f\n  covers : ∀ t : ℕ, 1 ≤ t → t ≤ span → ∃ e ∈ edges, color e = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonisolated vertex $v$, its incident color set is exactly $\\{a_v,a_v+1,\\ldots,b_v\\}$ for some integers $1\\le a_v\\le b_v\\le w$. At an isolated vertex the incident color set is empty.",
+      "id": "local-spectrum",
+      "lean_fragment": "  spectrum : ∀ v : Fin 21, ∀ t : ℕ,\n    (∃ e ∈ edges, color e = t ∧ v ∈ linOrder21Ends e) ↔\n      first v ≤ t ∧ t < stop v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lin asks which odd orders attain this bound. At order 21, does the equality\n\n$$M(21)=W^*(21)=35$$\n\nhold? Prove or disprove this equality.",
+      "id": "extremal-equality",
+      "lean_fragment": "def linOrder21Attainable : Set ℕ :=\n  {s | 0 < s ∧ Nonempty (LinOrder21Coloring s)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$M(21)$ is the greatest attainable span over all such graphs and colorings. Equivalently, the frozen proposition asserts that 35 belongs to the attainable positive spans and bounds each of them above.",
+      "id": "greatest-at-35",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsGreatest linOrder21Attainable 35",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b6a759e6e29319e1b4bdb90bfad7b0440f5092a",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes whether the Takagi upper bound 35 is attained among all interval edge-colorings of finite simple graphs of order 21.",
+      "credit": "Yu-Chia Lin posed the odd-order equality question in arXiv:2612.05310v1 §11 and proved the sandwich. The pinned TrureTuring declaration IntervalOrder21.exactOptimum21 separately gives the exact maximum 34.",
+      "motivation": "At order 21, Lin's odd-order sandwich leaves a one-color choice between spans 34 and 35.",
+      "statement": "For an integer $n\\ge 2$, let $M(n)$ be the maximum, among all finite simple graphs on exactly $n$ vertices with at least one edge, of the span $w$ attained by an interval edge-coloring. Define the Takagi function and Lin's upper bound by\n\n$$T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^j x,\\mathbb Z),\\qquad D(n)=\\lceil nT(1/n)\\rceil,\\qquad W^*(n)=2n-2-D(n).$$\n\nHere $\\operatorname{dist}(y,\\mathbb Z)=\\min_{k\\in\\mathbb Z}|y-k|$. Lemma 3.6 gives $D(21)=5$, so $W^*(21)=35$. Lin asks which odd orders attain this bound. At order 21, does the equality\n\n$$M(21)=W^*(21)=35$$\n\nhold? Prove or disprove this equality.",
+      "title": "Lin's odd-order interval edge-coloring equality at order 21"
+    },
+    "zh": {
+      "contribution": "目标形式化恰有 21 个顶点的有限简单图的区间边着色是否能达到高木上界 35。",
+      "credit": "Yu-Chia Lin 在 arXiv:2612.05310v1 第 11 节提出奇数阶等号问题并证明上下界。TrureTuring 固定声明 IntervalOrder21.exactOptimum21 给出精确最大值 34。",
+      "motivation": "Lin 的奇数阶上下界将第 21 阶的最大跨度限制在 34 和 35 两个相邻值。",
+      "statement": "对整数 $n\\ge 2$，令 $M(n)$ 为恰有 $n$ 个顶点且至少有一条边的有限简单图的区间边着色所能达到的最大跨度 $w$。定义高木函数与 Lin 的上界\n\n$$T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^j x,\\mathbb Z),\\qquad D(n)=\\lceil nT(1/n)\\rceil,\\qquad W^*(n)=2n-2-D(n).$$\n\n其中 $\\operatorname{dist}(y,\\mathbb Z)=\\min_{k\\in\\mathbb Z}|y-k|$。由 Lemma 3.6 得 $D(21)=5$，故 $W^*(21)=35$。Lin 提问哪些奇数阶能够达到此上界。对于 21 阶，等式\n\n$$M(21)=W^*(21)=35$$\n\n是否成立？请证明或否证该等式。",
+      "title": "Lin 的奇数阶区间边着色等号问题（21 阶）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-055636-C99E-LinIntervalEdgeColoringOrder21",
+  "review_scope": {
+    "boundary_cases": "The vertex set always has cardinality 21, even with isolates or disconnected components. An isolated vertex has an empty spectrum, represented by first = stop. The positive-span restriction and coverage at color 1 ensure at least one edge. The palette prohibits color 0 on all actual edges.",
+    "correspondence": {
+      "conclusion": "The asserted equality M(21) = W*(21) = 35 holds precisely if span 35 is attained and bounds every attainable span.",
+      "correspondence": "Relabeling and sorting edges preserve every graph and incidence, the palette equivalences preserve every coloring, and the positive attainable set has the same maximum as in the source.",
+      "definitions": "Every 21-element vertex set can be labeled by Fin 21. Sorting the endpoints gives one increasing representative per unordered pair of distinct vertices. The finset prevents parallel edges. The color map on all pairs is read only on edges. Palette bounds its values, covers quantifies over the full palette globally, and proper is the shared-vertex condition. The biconditional specifies exactly the half-open interval [first, stop). A nonempty inclusive interval [a,b] has the same elements as [a,b+1), and the palette puts all those elements between 1 and span. Membership requires a positive span and a valid coloring. Maximizing over all valid colorings is equivalent to first maximizing separately for each graph and then maximizing over graphs.",
+      "hypotheses": "Finite undirected simple graphs with exactly 21 vertices and at least one edge, with a proper interval coloring using all positive palette colors.",
+      "reviewer": "site-review-lsgCVf-5r4SupEauJYJODHSNS-KRZcsihzHR2ple9Ws",
+      "scope": "The question concerns all finite simple graphs on exactly 21 vertices. The n = 15, 19 and 23 instances, the general odd-order classification and the non-divisible clique-restricted M_r(n) question have distinct domains. Lin is the author of the question and the bounds. TrureTuring separately establishes the exact maximum 34 by IntervalOrder21.exactOptimum21 at 6a75e45ffa17e072af804ba14016546336421869.",
+      "source_statement": "Yu-Chia Lin, arXiv:2612.05310v1, §11, Concluding perspective, printed p. 31, asks which odd orders n beginning at 15 satisfy M(n) = W*(n). This target is the n = 21 instance. Section 1 defines interval colorings and M(n). Theorems 1.1 and 1.2 give 34 ≤ M(21) ≤ 35, and Lemma 3.6 gives D(21) = 5 and W*(21) = 2·21−2−5 = 35."
+    },
+    "dependencies": "The ceiling evaluation is specialized from Lemma 3.6 at q = 5, where the strict 24 < 21 threshold fails. The frozen target imports Mathlib, uses finite sets, natural numbers and IsGreatest, and defines the coloring model locally.",
+    "domains": "Vertices are labeled by Fin 21, colors and spans are natural numbers, and edge representatives belong to a finite set of ordered vertex pairs.",
+    "nonvacuity": "A single edge of color 1 and 19 isolated vertices give an attainable positive span. Lin's Theorem 1.2 supplies the stronger lower bound 34.",
+    "preparer": "site-publication-8b6a759e6e29319e1b4bdb90bfad7b0440f5092a",
+    "reviewer": "site-review-lsgCVf-5r4SupEauJYJODHSNS-KRZcsihzHR2ple9Ws",
+    "source_sha256": "f3ceb967eb1b50d71b68961ca5172268739dae7130a7f6fd11a16721a64b342d",
+    "target_digest": "99553e6967853321e198e2c43bb018255f5b4f2f07747b704eb3886ca0c8aacc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yu-Chia Lin"
+    ],
+    "locator": "§11, Concluding perspective, printed p. 31, “Characterizing which odd orders satisfy M(n) = W*(n) (beginning at n = 15)”; here n = 21.",
+    "path": "README.md",
+    "prior_credit": "Yu-Chia Lin (arXiv:2612.05310v1, Theorems 1.1–1.2 and Lemma 3.6) proved the universal upper bound, exact equality for every even order, the one-color sandwich at every odd order, and odd-order equality for n = 2^j + 1 or n = 3·2^j + 1 (j ≥ 1). Proposition 11.2 proved M(11) = 15 = W*(11) − 1. At n = 21 the paper gives 34 ≤ M(21) ≤ 35, leaving the equality question open. TrureTuring (the-omega-institute/trureturing), pinned commit 6a75e45ffa17e072af804ba14016546336421869, Optimum21.exactOptimum21, proves the exact maximum M(21) = 34, hence the order-21 equality is false. This is the team result for this order, as recorded in its pinned Blueprint (Theorem 1.3) and problem dossier.",
+    "revision": "8b6a759e6e29319e1b4bdb90bfad7b0440f5092a",
+    "sha256": "f3ceb967eb1b50d71b68961ca5172268739dae7130a7f6fd11a16721a64b342d"
+  },
+  "source_digest": "f3ceb967eb1b50d71b68961ca5172268739dae7130a7f6fd11a16721a64b342d",
+  "sources": {
+    "README.md": {
+      "sha256": "f3ceb967eb1b50d71b68961ca5172268739dae7130a7f6fd11a16721a64b342d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Each unordered pair of distinct vertices has a unique increasing representative\non the labeled vertex set Fin 21. -/\ndef linOrder21Ends (e : Fin 21 × Fin 21) : Finset (Fin 21) := {e.1, e.2}\n\n/-- Interval edge-colorings of finite simple graphs with exactly 21 vertices.\nThe graph may be disconnected or have isolated vertices. -/\nstructure LinOrder21Coloring (span : ℕ) where\n  edges : Finset (Fin 21 × Fin 21)\n  color : (Fin 21 × Fin 21) → ℕ\n  ordered : ∀ e ∈ edges, e.1 < e.2\n  palette : ∀ e ∈ edges, 1 ≤ color e ∧ color e ≤ span\n  proper : ∀ e ∈ edges, ∀ f ∈ edges, ∀ v ∈ linOrder21Ends e,\n    v ∈ linOrder21Ends f → color e = color f → e = f\n  covers : ∀ t : ℕ, 1 ≤ t → t ≤ span → ∃ e ∈ edges, color e = t\n  first : Fin 21 → ℕ\n  stop : Fin 21 → ℕ\n  spectrum : ∀ v : Fin 21, ∀ t : ℕ,\n    (∃ e ∈ edges, color e = t ∧ v ∈ linOrder21Ends e) ↔\n      first v ≤ t ∧ t < stop v\n\n/-- Positive attainable spans, as in Lin's definition (at least one edge). -/\ndef linOrder21Attainable : Set ℕ :=\n  {s | 0 < s ∧ Nonempty (LinOrder21Coloring s)}\n\n/-- The order-21 instance of Lin's question M(n) = W*(n).\nLemma 3.6 gives D(21) = 5 and W*(21) = 2 * 21 - 2 - 5 = 35. -/\ndef wishpool_target_prop : Prop :=\n  IsGreatest linOrder21Attainable 35\n",
+    "state": "preparing",
+    "target_digest": "99553e6967853321e198e2c43bb018255f5b4f2f07747b704eb3886ca0c8aacc"
+  },
+  "target_id": "proposition"
+}
