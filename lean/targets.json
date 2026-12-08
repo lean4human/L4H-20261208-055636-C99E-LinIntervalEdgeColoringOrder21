@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-055636-C99E-LinIntervalEdgeColoringOrder21",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $n\\ge 2$, let $M(n)$ be the maximum, among all finite simple graphs on exactly $n$ vertices with at least one edge, of the span $w$ attained by an interval edge-coloring. Define the Takagi function and Lin's upper bound by\n\n$$T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^j x,\\mathbb Z),\\qquad D(n)=\\lceil nT(1/n)\\rceil,\\qquad W^*(n)=2n-2-D(n).$$\n\nHere $\\operatorname{dist}(y,\\mathbb Z)=\\min_{k\\in\\mathbb Z}|y-k|$. Lemma 3.6 gives $D(21)=5$, so $W^*(21)=35$. Lin asks which odd orders attain this bound. At order 21, does the equality\n\n$$M(21)=W^*(21)=35$$\n\nhold? Prove or disprove this equality.",
+          "title": "Lin's odd-order interval edge-coloring equality at order 21",
+          "value": "The order-21 instance distinguishes Lin’s universal Takagi bound from the actual attainable maximum within the odd-order sandwich. It contributes one case toward the requested classification of odd orders."
+        },
+        "zh": {
+          "statement": "对整数 $n\\ge 2$，令 $M(n)$ 为恰有 $n$ 个顶点且至少有一条边的有限简单图的区间边着色所能达到的最大跨度 $w$。定义高木函数与 Lin 的上界\n\n$$T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^j x,\\mathbb Z),\\qquad D(n)=\\lceil nT(1/n)\\rceil,\\qquad W^*(n)=2n-2-D(n).$$\n\n其中 $\\operatorname{dist}(y,\\mathbb Z)=\\min_{k\\in\\mathbb Z}|y-k|$。由 Lemma 3.6 得 $D(21)=5$，故 $W^*(21)=35$。Lin 提问哪些奇数阶能够达到此上界。对于 21 阶，等式\n\n$$M(21)=W^*(21)=35$$\n\n是否成立？请证明或否证该等式。",
+          "title": "Lin 的奇数阶区间边着色等号问题（21 阶）",
+          "value": "21 阶特例区分了奇数阶一色夹逼范围内的高木函数通用上界与实际可达的最大跨度，为原文要求的奇数阶等号分类确定一个阶数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yu-Chia Lin"
+        ],
+        "locator": "§11, Concluding perspective, printed p. 31, “Characterizing which odd orders satisfy M(n) = W*(n) (beginning at n = 15)”; here n = 21.",
+        "path": "README.md",
+        "prior_credit": "Yu-Chia Lin (arXiv:2612.05310v1, Theorems 1.1–1.2 and Lemma 3.6) proved the universal upper bound, exact equality for every even order, the one-color sandwich at every odd order, and odd-order equality for n = 2^j + 1 or n = 3·2^j + 1 (j ≥ 1). Proposition 11.2 proved M(11) = 15 = W*(11) − 1. At n = 21 the paper gives 34 ≤ M(21) ≤ 35, leaving the equality question open. TrureTuring (the-omega-institute/trureturing), pinned commit 6a75e45ffa17e072af804ba14016546336421869, Optimum21.exactOptimum21, proves the exact maximum M(21) = 34, hence the order-21 equality is false. This is the team result for this order, as recorded in its pinned Blueprint (Theorem 1.3) and problem dossier.",
+        "revision": "8b6a759e6e29319e1b4bdb90bfad7b0440f5092a",
+        "sha256": "f3ceb967eb1b50d71b68961ca5172268739dae7130a7f6fd11a16721a64b342d"
+      },
+      "state": "preparing",
+      "target_digest": "99553e6967853321e198e2c43bb018255f5b4f2f07747b704eb3886ca0c8aacc"
+    }
+  }
 }
